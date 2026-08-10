@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OKEN — World Beyond Limits</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #050608;
+      --bg2: #090b10;
+      --text: #f5f7fa;
+      --muted: #8d96a5;
+      --line: rgba(255,255,255,.10);
+      --cyan: #00e5ff;
+      --blue: #4772ff;
+      --purple: #9b5cff;
+      --green: #42ffb0;
+      --card: rgba(255,255,255,.045);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 80% 10%, rgba(71,114,255,.14), transparent 30%),
+        radial-gradient(circle at 15% 45%, rgba(155,92,255,.09), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    .grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    /* NAV */
+
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 32px));
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(5,6,8,.68);
+      backdrop-filter: blur(22px);
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk";
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: conic-gradient(from 180deg, var(--cyan), var(--purple), var(--blue), var(--cyan));
+      box-shadow: 0 0 24px rgba(0,229,255,.25);
+      position: relative;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      background: var(--bg);
+      border-radius: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      color: #aeb5c0;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-button {
+      padding: 11px 17px;
+      border-radius: 11px;
+      background: white;
+      color: #050608;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 150px 24px 100px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%,
+          rgba(0,229,255,.8),
+          rgba(71,114,255,.32) 25%,
+          rgba(155,92,255,.15) 45%,
+          transparent 68%);
+      filter: blur(30px);
+      opacity: .65;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      inset: 80px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      box-shadow:
+        0 0 80px rgba(0,229,255,.18),
+        inset 0 0 80px rgba(155,92,255,.15);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-25px) scale(1.04); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(0,229,255,.2);
+      background: rgba(0,229,255,.045);
+      border-radius: 100px;
+      color: #9defff;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .pulse {
+      width: 6px;
+      height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    h1 {
+      font-family: "Space Grotesk";
+      font-size: clamp(58px, 9vw, 132px);
+      line-height: .87;
+      letter-spacing: -.075em;
+      font-weight: 700;
+    }
+
+    h1 span {
+      background: linear-gradient(
+        100deg,
+        #fff 10%,
+        #b8eaff 35%,
+        #7d8dff 65%,
+        #c99cff 90%
+      );
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 30px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .primary,
+    .secondary {
+      padding: 15px 22px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .primary {
+      color: #030507;
+      background: linear-gradient(110deg, #fff, #b9f5ff);
+      box-shadow: 0 10px 45px rgba(0,229,255,.18);
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: white;
+    }
+
+    .primary:hover,
+    .secondary:hover {
+      transform: translateY(-3px);
+    }
+
+    /* MARQUEE */
+
+    .marquee {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.018);
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 60px;
+      padding: 22px 0;
+      animation: marquee 22s linear infinite;
+      color: #697280;
+      font-family: "Space Grotesk";
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 12px;
+    }
+
+    .marquee b {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* GENERAL */
+
+    section {
+      padding: 130px 24px;
+      position: relative;
+    }
+
+    .container {
+      width: min(1120px, 100%);
+      margin: auto;
+    }
+
+    .section-label {
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      max-width: 760px;
+      font-family: "Space Grotesk";
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+
+    .section-title span {
+      color: #697280;
+    }
+
+    /* CARDS */
+
+    .cards {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 360px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 100% 0, rgba(71,114,255,.10), transparent 45%),
+        var(--card);
+      position: relative;
+      overflow: hidden;
+      transition: .35s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,229,255,.25);
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+
+    .card-number {
+      color: #56606e;
+      font-family: "Space Grotesk";
+      font-size: 13px;
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      margin: 70px 0 25px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      background: linear-gradient(145deg, rgba(0,229,255,.15), rgba(155,92,255,.1));
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .card h3 {
+      font-family: "Space Grotesk";
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* FEATURE */
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .feature-visual {
+      height: 550px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0,229,255,.14), transparent 25%),
+        radial-gradient(circle at 50% 50%, rgba(71,114,255,.14), transparent 48%),
+        #080a0f;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(0,229,255,.2);
+      border-radius: 50%;
+      animation: spin 16s linear infinite;
+    }
+
+    .ring:nth-child(1) {
+      width: 220px;
+      height: 220px;
+    }
+
+    .ring:nth-child(2) {
+      width: 360px;
+      height: 360px;
+      border-color: rgba(155,92,255,.18);
+      animation-duration: 22s;
+      animation-direction: reverse;
+    }
+
+    .ring:nth-child(3) {
+      width: 500px;
+      height: 500px;
+      border-color: rgba(71,114,255,.12);
+      animation-duration: 30s;
+    }
+
+    @keyframes spin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .core {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, white, #79eaff 15%, #4368ff 45%, #712fff);
+      box-shadow:
+        0 0 50px rgba(0,229,255,.55),
+        0 0 120px rgba(71,114,255,.3);
+      animation: corePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes corePulse {
+      50% { transform: translate(-50%, -50%) scale(1.12); }
+    }
+
+    .feature-copy h2 {
+      font-family: "Space Grotesk";
+      font-size: clamp(38px, 5vw, 65px);
+      line-height: 1;
+      letter-spacing: -.06em;
+      margin-bottom: 24px;
+    }
+
+    .feature-copy h2 span {
+      color: #6d7684;
+    }
+
+    .feature-copy p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 480px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .stat {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Space Grotesk";
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CTA */
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta-box {
+      padding: 100px 30px;
+      border-radius: 32px;
+      border: 1px solid rgba(0,229,255,.16);
+      background:
+        radial-gradient(circle at 50% 0, rgba(0,229,255,.13), transparent 40%),
+        linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta h2 {
+      font-family: "Space Grotesk";
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: .95;
+      letter-spacing: -.065em;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin: 22px auto 32px;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 24px;
+    }
+
+    .footer-inner {
+      width: min(1120px, 100%);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #68717e;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+      nav {
+        height: 58px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 90vh;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: min(300px, 100%);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cards,
+      .feature {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        gap: 40px;
+      }
+
+      .feature-visual {
+        height: 400px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="noise"></div>
+  <div class="grid"></div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      OKEN
+    </a>
+
+    <div class="nav-links">
+      <a href="#vision">Vision</a>
+      <a href="#platform">Platform</a>
+      <a href="#technology">Technology</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <a href="#contact" class="nav-button">Explore OKEN</a>
+  </nav>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+
+      <div class="orb"></div>
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          The next dimension is here
+        </div>
+
+        <h1>
+          BUILD<br>
+          <span>WHAT'S NEXT.</span>
+        </h1>
+
+        <p class="hero-copy">
+          OKEN is building a new generation of digital experiences,
+          technology and possibilities — designed for a world that
+          refuses to stand still.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#vision" class="primary">Discover OKEN →</a>
+          <a href="#platform" class="secondary">Explore the platform</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Future</span><b>✦</b>
+        <span>Technology</span><b>✦</b>
+        <span>Innovation</span><b>✦</b>
+        <span>Digital</span><b>✦</b>
+        <span>Experience</span><b>✦</b>
+        <span>Future</span><b>✦</b>
+        <span>Technology</span><b>✦</b>
+        <span>Innovation</span><b>✦</b>
+        <span>Digital</span><b>✦</b>
+        <span>Experience</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- VISION -->
+    <section id="vision">
+      <div class="container">
+
+        <div class="section-label">01 — The Vision</div>
+
+        <h2 class="section-title">
+          Technology should feel
+          <span>limitless.</span>
+        </h2>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-number">01 / 03</div>
+            <div class="card-icon">✦</div>
+            <h3>Think Beyond</h3>
+            <p>
+              We challenge conventional thinking and turn ambitious
+              ideas into experiences that feel one step ahead.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">02 / 03</div>
+            <div class="card-icon">◈</div>
+            <h3>Connect Worlds</h3>
+            <p>
+              Bringing people, technology and digital environments
+              together through intelligent experiences.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">03 / 03</div>
+            <div class="card-icon">⌁</div>
+            <h3>Move Forward</h3>
+            <p>
+              Built for continuous evolution, OKEN turns emerging
+              technology into practical possibilities.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM -->
+    <section id="platform">
+
+      <div class="container feature">
+
+        <div class="feature-visual">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="core"></div>
+        </div>
+
+        <div class="feature-copy">
+
+          <div class="section-label">02 — The Platform</div>
+
+          <h2>
+            One ecosystem.<br>
+            <span>Infinite potential.</span>
+          </h2>
+
+          <p>
+            A high-performance digital foundation designed to
+            connect ideas, products, people and experiences into
+            one evolving ecosystem.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>01</strong>
+              <span>Unified experience</span>
+            </div>
+
+            <div class="stat">
+              <strong>∞</strong>
+              <span>Room to scale</span>
+            </div>
+
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Always connected</span>
+            </div>
+
+            <div class="stat">
+              <strong>AI</strong>
+              <span>Intelligent by design</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section id="technology">
+
+      <div class="container">
+
+        <div class="section-label">03 — Technology</div>
+
+        <h2 class="section-title">
+          Engineered for the
+          <span>unknown.</span>
+        </h2>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-number">SYSTEM / 01</div>
+            <div class="card-icon">◎</div>
+            <h3>Intelligent</h3>
+            <p>
+              AI-ready architecture designed to make every
+              interaction smarter and more adaptive.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">SYSTEM / 02</div>
+            <div class="card-icon">⌬</div>
+            <h3>Scalable</h3>
+            <p>
+              A flexible foundation built to grow from a single
+              experience into a global ecosystem.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">SYSTEM / 03</div>
+            <div class="card-icon">↗</div>
+            <h3>Future-Proof</h3>
+            <p>
+              Designed around emerging technologies so the
+              experience can evolve without limits.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+
+      <div class="container">
+
+        <div class="cta-box">
+
+          <div class="section-label">04 — Enter the Future</div>
+
+          <h2>
+            READY TO<br>
+            <span>GO FURTHER?</span>
+          </h2>
+
+          <p>
+            Discover what OKEN can become when technology,
+            imagination and execution move in the same direction.
+          </p>
+
+          <a href="mailto:hello@okenworld.com" class="primary">
+            Start a conversation →
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+
+      <div>
+        © 2026 OKEN. All rights reserved.
+      </div>
+
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Privacy</a>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
